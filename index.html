@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawStay 毛小孩溫馨旅店 - 專業、愛心、家一般的溫暖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.05);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .form-status {
+            display: none;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 10px 25px -5px rgba(251, 191, 36, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <!-- 導覽列 -->
+    <nav class="fixed w-full z-50 glass-nav shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-paw text-orange-500 text-3xl"></i>
+                    <span class="text-2xl font-bold tracking-tight text-stone-700">PawStay <span class="text-orange-500">毛小孩旅店</span></span>
+                </div>
+                <!-- 桌面版導覽 -->
+                <div class="hidden md:flex space-x-8 font-medium text-sm lg:text-base">
+                    <a href="#home" class="hover:text-orange-500 transition">首頁</a>
+                    <a href="#services" class="hover:text-orange-500 transition">特色服務</a>
+                    <a href="#pricing" class="hover:text-orange-500 transition">服務價格</a>
+                    <a href="#rules" class="hover:text-orange-500 transition">入住須知</a>
+                    <a href="#gallery" class="hover:text-orange-500 transition">環境相簿</a>
+                    <a href="#contact" class="hover:text-orange-500 transition text-orange-600 font-bold">聯絡我們</a>
+                </div>
+                <!-- 行動版選單按鈕 -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-stone-600 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 行動版下拉選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-stone-100 px-4 py-4 space-y-3 shadow-lg">
+            <a href="#home" class="block text-lg hover:text-orange-500">首頁</a>
+            <a href="#services" class="block text-lg hover:text-orange-500">特色服務</a>
+            <a href="#pricing" class="block text-lg hover:text-orange-500">服務價格</a>
+            <a href="#rules" class="block text-lg hover:text-orange-500">入住須知</a>
+            <a href="#gallery" class="block text-lg hover:text-orange-500">環境相簿</a>
+            <a href="#contact" class="block text-lg hover:text-orange-500">聯絡我們</a>
+        </div>
+    </nav>
+
+    <!-- 英雄區塊 -->
+    <section id="home" class="hero-gradient h-screen flex items-center justify-center text-center text-white px-4">
+        <div class="max-w-3xl">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 drop-shadow-lg">給您的毛小孩，最溫暖的「家」外之家</h1>
+            <p class="text-lg md:text-xl mb-10 opacity-90">提供 24 小時專業看護、大空間遊樂場以及專屬美容服務。您的託付，是我們最珍視的責任。</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#contact" class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-full font-bold transition text-lg shadow-lg">立即預約</a>
+                <a href="#pricing" class="bg-white hover:bg-stone-100 text-stone-800 px-8 py-4 rounded-full font-bold transition text-lg shadow-lg">查看價格</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特色服務 -->
+    <section id="services" class="py-20 px-4 max-w-7xl mx-auto border-b border-stone-200">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-stone-700 mb-4">我們提供的專業照顧</h2>
+            <div class="w-20 h-1 bg-orange-400 mx-auto"></div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="feature-card bg-white p-8 rounded-2xl shadow-sm border border-stone-100 transition">
+                <div class="bg-orange-100 w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fas fa-bed text-orange-500 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">頂級住宿服務</h3>
+                <p class="text-stone-600 leading-relaxed">獨立空調客房，每日清潔消毒，並提供視訊設備讓家長隨時觀察寵物動態。</p>
+            </div>
+            <div class="feature-card bg-white p-8 rounded-2xl shadow-sm border border-stone-100 transition">
+                <div class="bg-blue-100 w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fas fa-bath text-blue-500 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">深層SPA美容</h3>
+                <p class="text-stone-600 leading-relaxed">專業美容師團隊，使用天然草本洗劑，提供溫柔的洗浴與精緻修剪體驗。</p>
+            </div>
+            <div class="feature-card bg-white p-8 rounded-2xl shadow-sm border border-stone-100 transition">
+                <div class="bg-green-100 w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fas fa-running text-green-500 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">戶外陽光草地</h3>
+                <p class="text-stone-600 leading-relaxed">每日兩次以上戶外活動時間，由專人帶領運動與玩耍，確保毛孩身心健康。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服務項目與價格 -->
+    <section id="pricing" class="py-20 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-stone-700 mb-4">服務項目與價格</h2>
+                <p class="text-stone-500">透明公開的收費標準，給您最安心的選擇</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- 住宿 -->
+                <div class="bg-stone-50 rounded-3xl p-8 border border-stone-100 shadow-sm">
+                    <h3 class="text-2xl font-bold text-orange-600 mb-6 flex items-center">
+                        <i class="fas fa-hotel mr-3"></i> 寵物住宿 (每晚)
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-center pb-3 border-b border-stone-200">
+                            <span class="font-medium">小型犬 / 貓咪 (10kg 以下)</span>
+                            <span class="font-bold text-stone-700">NT$ 800</span>
+                        </li>
+                        <li class="flex justify-between items-center pb-3 border-b border-stone-200">
+                            <span class="font-medium">中型犬 (11-20kg)</span>
+                            <span class="font-bold text-stone-700">NT$ 1,200</span>
+                        </li>
+                        <li class="flex justify-between items-center pb-3 border-b border-stone-200">
+                            <span class="font-medium">大型犬 (21kg 以上)</span>
+                            <span class="font-bold text-stone-700">NT$ 1,600</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span class="font-medium">VIP 尊榮大套房</span>
+                            <span class="font-bold text-stone-700">NT$ 2,500</span>
+                        </li>
+                    </ul>
+                </div>
+                <!-- 美容與安親 -->
+                <div class="bg-stone-50 rounded-3xl p-8 border border-stone-100 shadow-sm">
+                    <h3 class="text-2xl font-bold text-blue-600 mb-6 flex items-center">
+                        <i class="fas fa-cut mr-3"></i> 美容與安親
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-center pb-3 border-b border-stone-200">
+                            <span class="font-medium">日間安親 (每小時)</span>
+                            <span class="font-bold text-stone-700">NT$ 100</span>
+                        </li>
+                        <li class="flex justify-between items-center pb-3 border-b border-stone-200">
+                            <span class="font-medium">基礎小美容</span>
+                            <span class="font-bold text-stone-700">NT$ 500 起</span>
+                        </li>
+                        <li class="flex justify-between items-center pb-3 border-b border-stone-200">
+                            <span class="font-medium">全身大美容</span>
+                            <span class="font-bold text-stone-700">NT$ 1,200 起</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span class="font-medium">深層 SPA 碳酸泉</span>
+                            <span class="font-bold text-stone-700">NT$ 400</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <p class="mt-8 text-center text-stone-400 text-sm">* 價格僅供參考，體重標準與特殊毛況處理費用將依現場評估為準。</p>
+        </div>
+    </section>
+
+    <!-- 入住須知與規定 -->
+    <section id="rules" class="py-20 px-4 bg-orange-50">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-stone-700 mb-4">入住須知與規定</h2>
+                <div class="w-20 h-1 bg-orange-400 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="flex space-x-4 p-6 bg-white rounded-2xl shadow-sm">
+                    <div class="text-orange-500 text-2xl flex-shrink-0"><i class="fas fa-vial"></i></div>
+                    <div>
+                        <h4 class="font-bold mb-2 text-lg">疫苗證明</h4>
+                        <p class="text-stone-600 text-sm leading-relaxed">為了全體住宿毛孩的健康，入住時請出示一年內施打之狂犬病及核心疫苗證明書或紀錄。</p>
+                    </div>
+                </div>
+                <div class="flex space-x-4 p-6 bg-white rounded-2xl shadow-sm">
+                    <div class="text-orange-500 text-2xl flex-shrink-0"><i class="fas fa-bug"></i></div>
+                    <div>
+                        <h4 class="font-bold mb-2 text-lg">體外寄生蟲預防</h4>
+                        <p class="text-stone-600 text-sm leading-relaxed">入住前一個月內需有滴用除蚤藥物。若現場發現跳蚤或壁蝨，需強制接受除蟲洗澡方可入住。</p>
+                    </div>
+                </div>
+                <div class="flex space-x-4 p-6 bg-white rounded-2xl shadow-sm">
+                    <div class="text-orange-500 text-2xl flex-shrink-0"><i class="fas fa-ban"></i></div>
+                    <div>
+                        <h4 class="font-bold mb-2 text-lg">侵略性與發情期</h4>
+                        <p class="text-stone-600 text-sm leading-relaxed">恕不接受具攻擊性、傳染性疾病或正在發情期之寵物入住，以維持環境安全與安寧。</p>
+                    </div>
+                </div>
+                <div class="flex space-x-4 p-6 bg-white rounded-2xl shadow-sm">
+                    <div class="text-orange-500 text-2xl flex-shrink-0"><i class="fas fa-briefcase-medical"></i></div>
+                    <div>
+                        <h4 class="font-bold mb-2 text-lg">自備慣用物品</h4>
+                        <p class="text-stone-600 text-sm leading-relaxed">建議家長自備慣用飼料、小毯子或玩具，幫助毛孩減少在陌生地點的焦慮感。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 照片藝廊 -->
+    <section id="gallery" class="py-20 bg-stone-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-stone-700 mb-4">旅店環境與快樂時刻</h2>
+                <p class="text-stone-500">透明化的環境展示，讓您更安心</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="overflow-hidden rounded-xl h-64">
+                    <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=500&q=80" alt="[寵物房]" class="gallery-img w-full h-full object-cover cursor-pointer">
+                </div>
+                <div class="overflow-hidden rounded-xl h-64">
+                    <img src="https://images.unsplash.com/photo-1541599540903-21b12844553c?auto=format&fit=crop&w=500&q=80" alt="[狗狗玩耍]" class="gallery-img w-full h-full object-cover cursor-pointer">
+                </div>
+                <div class="overflow-hidden rounded-xl h-64">
+                    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=500&q=80" alt="[貓咪房]" class="gallery-img w-full h-full object-cover cursor-pointer">
+                </div>
+                <div class="overflow-hidden rounded-xl h-64">
+                    <img src="https://images.unsplash.com/photo-1598133894008-61f7fdb8cc3a?auto=format&fit=crop&w=500&q=80" alt="[美容SPA]" class="gallery-img w-full h-full object-cover cursor-pointer">
+                </div>
+                <div class="overflow-hidden rounded-xl h-64 md:block hidden">
+                    <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=500&q=80" alt="[大草坪]" class="gallery-img w-full h-full object-cover cursor-pointer">
+                </div>
+                <div class="overflow-hidden rounded-xl h-64 md:block hidden">
+                    <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=500&q=80" alt="[寵物午睡]" class="gallery-img w-full h-full object-cover cursor-pointer">
+                </div>
+                <div class="overflow-hidden rounded-xl h-64 md:block hidden">
+                    <img src="https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=500&q=80" alt="[快樂互動]" class="gallery-img w-full h-full object-cover cursor-pointer">
+                </div>
+                <div class="overflow-hidden rounded-xl h-64 md:block hidden">
+                    <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=500&q=80" alt="[旅店外觀]" class="gallery-img w-full h-full object-cover cursor-pointer">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 聯絡與回報 -->
+    <section id="contact" class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 mb-16">
+            <div>
+                <h2 class="text-3xl font-bold text-stone-700 mb-6">聯絡我們 / 狀況查詢</h2>
+                <p class="text-stone-600 mb-8 text-lg">如果您想預約住宿，或是您的寶貝正在這裡度假，歡迎填寫表單詢問狀況，我們的專員將會儘速回覆您（通常於 30 分鐘內）。</p>
+                
+                <div class="space-y-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-orange-100 p-3 rounded-full text-orange-600">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">地址</h4>
+                            <p class="text-stone-500">台北市大安區愛寵路 123 號</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-orange-100 p-3 rounded-full text-orange-600">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">預約專線</h4>
+                            <p class="text-stone-500">02-1234-5678</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="bg-orange-100 p-3 rounded-full text-orange-600">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">電子郵件</h4>
+                            <p class="text-stone-500">service@pawstay.tw</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-100">
+                <form id="contactForm">
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium text-stone-700 mb-1">您的姓名</label>
+                            <input type="text" class="w-full px-4 py-3 border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="王小明" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-stone-700 mb-1">聯絡電話</label>
+                            <input type="tel" class="w-full px-4 py-3 border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="0912-345-678" required>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-stone-700 mb-1">諮詢類型</label>
+                        <select class="w-full px-4 py-3 border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            <option>住宿預約</option>
+                            <option>回報狀況查詢 (已在店)</option>
+                            <option>美容預約</option>
+                            <option>其他問題</option>
+                        </select>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-stone-700 mb-1">訊息內容 (若為回報查詢請註明毛孩名字)</label>
+                        <textarea rows="4" class="w-full px-4 py-3 border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="請描述您的需求..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 rounded-lg transition shadow-md">
+                        送出訊息
+                    </button>
+                    <p id="successMessage" class="form-status mt-4 text-green-600 text-center font-medium">
+                        <i class="fas fa-check-circle mr-2"></i> 訊息已送出，我們將儘速回覆您！
+                    </p>
+                </form>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="bg-stone-800 text-stone-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex justify-center space-x-6 mb-8 text-2xl">
+                <a href="#" class="hover:text-white transition"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-white transition"><i class="fab fa-line"></i></a>
+            </div>
+            <p class="mb-2">&copy; 2024 PawStay 毛小孩溫馨旅店 版權所有</p>
+            <p class="text-sm text-stone-500">營業時間：週一至週日 08:00 - 21:00 (預約制)</p>
+        </div>
+    </footer>
+
+    <script>
+        // 行動版選單切換
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 點擊選單後自動關閉行動版選單
+        const menuLinks = mobileMenu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 表單提交模擬
+        const contactForm = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            successMessage.style.display = 'block';
+            contactForm.reset();
+            
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
